@@ -1,0 +1,197 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "input": {
+        "type": "string",
+        "title": "Input",
+        "description": "Domain or URL as provided."
+      },
+      "domain": {
+        "type": "string",
+        "title": "Domain"
+      },
+      "url": {
+        "type": "string",
+        "title": "Final URL"
+      },
+      "ok": {
+        "type": "boolean",
+        "title": "Audited successfully",
+        "description": "False rows are never charged."
+      },
+      "error": {
+        "type": "string",
+        "title": "Error"
+      },
+      "httpStatus": {
+        "type": "integer",
+        "title": "HTTP status"
+      },
+      "overallScore": {
+        "type": "integer",
+        "title": "Overall score (0-100)"
+      },
+      "scores": {
+        "type": "object",
+        "title": "Score breakdown",
+        "properties": {
+          "seo": {
+            "type": "integer"
+          },
+          "aiDiscovery": {
+            "type": "integer"
+          },
+          "structuredData": {
+            "type": "integer"
+          },
+          "security": {
+            "type": "integer"
+          }
+        }
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Page title"
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Meta description"
+      },
+      "canonical": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Canonical URL"
+      },
+      "jsonLdTypes": {
+        "type": "array",
+        "title": "JSON-LD types",
+        "items": {
+          "type": "string"
+        }
+      },
+      "llmsTxt": {
+        "type": "object",
+        "title": "llms.txt verdict"
+      },
+      "robotsTxt": {
+        "type": "object",
+        "title": "robots.txt AI-bot verdict"
+      },
+      "sitemap": {
+        "type": "object",
+        "title": "Sitemap verdict"
+      },
+      "agentDiscovery": {
+        "type": "object",
+        "title": "Agent discovery endpoints"
+      },
+      "security": {
+        "type": "object",
+        "title": "Security headers"
+      },
+      "issues": {
+        "type": "array",
+        "title": "Issues with fixes",
+        "items": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "fix": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "llmsTxtDraft": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Generated llms.txt draft"
+      },
+      "checkedAt": {
+        "type": "string",
+        "title": "Checked at (ISO 8601)"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": {
+            "format": "text",
+            "label": "Domain"
+          },
+          "error": {
+            "format": "text",
+            "label": "Error"
+          },
+          "issues": {
+            "format": "array",
+            "label": "Issues & fixes"
+          },
+          "llmsTxt": {
+            "format": "object",
+            "label": "llms.txt"
+          },
+          "ok": {
+            "format": "boolean",
+            "label": "Audited"
+          },
+          "overallScore": {
+            "format": "number",
+            "label": "Overall score"
+          },
+          "robotsTxt": {
+            "format": "object",
+            "label": "AI bots in robots.txt"
+          },
+          "scores": {
+            "format": "object",
+            "label": "Score breakdown"
+          },
+          "sitemap": {
+            "format": "object",
+            "label": "Sitemap"
+          }
+        }
+      },
+      "title": "Audit overview",
+      "transformation": {
+        "fields": [
+          "domain",
+          "ok",
+          "overallScore",
+          "scores",
+          "llmsTxt",
+          "robotsTxt",
+          "sitemap",
+          "issues",
+          "error"
+        ]
+      }
+    }
+  },
+  "title": "AI Agent Readiness audit results",
+  "description": "One row per input domain with scores, llms.txt/robots/sitemap verdicts, coded issues with fixes, and an optional generated llms.txt draft."
+}

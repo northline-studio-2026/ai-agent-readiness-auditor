@@ -1,0 +1,47 @@
+{
+  "properties": {
+    "checkAgentDiscovery": {
+      "default": true,
+      "description": "Also probe /.well-known/agent-card.json, /.well-known/mcp/server-card.json and /openapi.json.",
+      "prefill": true,
+      "title": "Check agent discovery endpoints",
+      "type": "boolean"
+    },
+    "domains": {
+      "default": [
+        "example.com"
+      ],
+      "description": "Public websites to audit, one per row. Bare domains (example.com) or full URLs both work. Up to 100 per run. You are only charged for domains that are successfully audited.",
+      "editor": "stringList",
+      "maxItems": 100,
+      "prefill": [
+        "example.com"
+      ],
+      "title": "Domains or URLs to audit",
+      "type": "array"
+    },
+    "includeLlmsDraft": {
+      "default": true,
+      "description": "When a site has no valid /llms.txt, generate a ready-to-publish draft from its homepage title, description and navigation links.",
+      "prefill": true,
+      "title": "Include a generated llms.txt draft when missing",
+      "type": "boolean"
+    },
+    "timeoutSeconds": {
+      "default": 8,
+      "description": "How long to wait for each page/file before giving up. 8s suits almost every site.",
+      "maximum": 30,
+      "minimum": 3,
+      "prefill": 8,
+      "title": "Per-request timeout (seconds)",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "domains"
+  ],
+  "schemaVersion": 1,
+  "title": "AI Agent Readiness Auditor input",
+  "type": "object",
+  "description": "Audit up to 100 public websites for AI search and AI agent readiness. Charged only per successfully audited domain."
+}

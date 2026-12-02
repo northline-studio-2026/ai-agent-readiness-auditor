@@ -1,0 +1,9 @@
+[
+    {
+        "domain-audited": {
+            "eventDescription": "Charged once per domain that is successfully audited. Unreachable or invalid domains are never charged.",
+            "eventPriceUsd": 0.005,
+            "eventTitle": "Domain audited"
+        }
+    }
+]

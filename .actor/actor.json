@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "buildTag": "latest",
+  "categories": [
+    "SEO_TOOLS",
+    "AI",
+    "DEVELOPER_TOOLS"
+  ],
+  "description": "Audit any public website for AI search and AI agent readiness: llms.txt validity, AI-crawler robots.txt rules, sitemap, JSON-LD, agent discovery endpoints and security headers. Returns 0-100 scores, a coded fix list, and a ready llms.txt draft. Pay per successfully audited domain.",
+  "dockerfile": "./Dockerfile",
+  "input": "./input_schema.json",
+  "meta": {
+    "generatedBy": "Muse Spark",
+    "templateId": "js-start"
+  },
+  "name": "ai-agent-readiness-auditor",
+  "output": {
+    "actorOutputSchemaVersion": 1,
+    "properties": {
+      "results": {
+        "template": "{{links.apiDefaultDatasetUrl}}/items",
+        "title": "Audit results (dataset)",
+        "type": "string"
+      }
+    },
+    "title": "AI Agent Readiness Auditor results"
+  },
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "title": "AI Agent Readiness Auditor \u2014 llms.txt, AI Bots, Sitemap & JSON-LD",
+  "version": "0.1",
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024
+}
