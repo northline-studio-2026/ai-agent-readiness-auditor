@@ -1,0 +1,23 @@
+name: Health check
+
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1' # Mondays 06:17 UTC
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate Actor JSON schemas
+        run: |
+          for f in .actor/actor.json .actor/input_schema.json .actor/output_schema.json .actor/dataset_schema.json .actor/pay_per_event.json package.json; do
+            python3 -m json.tool "$f" > /dev/null && echo "OK $f"
+          done
+      - name: Run unit + mocked end-to-end tests
+        run: npm test
